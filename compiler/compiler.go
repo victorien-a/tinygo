@@ -316,7 +316,19 @@ func CompilePackage(moduleName string, pkg *loader.Package, ssaPkg *ssa.Package,
 
 	// Predeclare the runtime.alloc function, which is used by the wordpack
 	// functionality.
-	c.getFunction(c.program.ImportedPackage("runtime").Members["alloc"].(*ssa.Function))
+	{
+		rtPkg := c.program.ImportedPackage("runtime")
+		allocMember := rtPkg.Members["alloc"]
+		if allocMember == nil {
+			var memberNames []string
+			for name := range rtPkg.Members {
+				memberNames = append(memberNames, name)
+			}
+			sort.Strings(memberNames)
+			panic(fmt.Sprintf("runtime.alloc not found in SSA members. Available: %v", memberNames))
+		}
+		c.getFunction(allocMember.(*ssa.Function))
+	}
 	if c.NeedsStackObjects {
 		// Predeclare trackPointer, which is used everywhere we use runtime.alloc.
 		c.getFunction(c.program.ImportedPackage("runtime").Members["trackPointer"].(*ssa.Function))

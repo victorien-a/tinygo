@@ -1,0 +1,26 @@
+{
+	"llvm-target": "powerpc-none-eabi",
+	"cpu": "750",
+	"features": "+fpu,+fsqrt",
+	"goos": "linux",
+	"goarch": "arm",
+	"build-tags": ["gamecube", "gekko", "baremetal", "arm"],
+	"gc": "leaking",
+	"scheduler": "none",
+	"linker": "ld.lld",
+	"rtlib": "compiler-rt",
+	"linkerscript": "targets/gamecube.ld",
+	"default-stack-size": 65536,
+	"cflags": [
+		"-O2",
+		"-flto",
+		"-fno-exceptions",
+		"-fno-unwind-tables",
+		"-fno-asynchronous-unwind-tables",
+		"-ffunction-sections",
+		"-fdata-sections"
+	],
+	"ldflags": [
+		"--gc-sections"
+	]
+}
